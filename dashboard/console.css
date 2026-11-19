@@ -2908,6 +2908,8 @@ body.aa-crop-open { overflow:hidden; }
 /* The token row is a flex `.cb-row`, so its [hidden] needs its own rule: without it a channel with a declared form or a
    generated key still showed an empty Telegram-style token box and Check button under its own fields. */
 #htTokenRow[hidden] { display: none; }
+/* Declared account form (TOKEN_FORM): a field hidden by `hidden_when` stays hidden whatever later rules say. */
+#htFormTK[hidden], .ht-ftk[hidden] { display: none; }
 .ht-card-hint .ht-mo-the { margin-left: 4px; }
 .ht-zo-oauth { margin-top: 12px; line-height: 1.5; }
 .ht-zo-oauth code { word-break: break-all; }
