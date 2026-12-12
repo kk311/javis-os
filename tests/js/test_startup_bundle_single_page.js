@@ -97,7 +97,7 @@ check("the partners group is first in the background load", /UU_TIEN = \["congvi
 
 // 6. Start-up code may only shrink. Raise this number only with a measured reason; code that one page uses belongs in
 //    a lazy group (the block <script id="javis-lazy"> in index.html).
-const CEILING = 3260 * 1024;
+const CEILING = 3270 * 1024; // 2026-12-12: +10 KB for the inbox link card (ba9e7bbe5) and the two own feature branches; chủ chốt 12/12
 const size = eager.reduce((sum, f) => sum + fs.statSync(path.join(ROOT, "dashboard", f)).size, 0);
 check("start-up JS stays under " + Math.round(CEILING / 1024) + " KB (3,572 KB before 2026-11-23, 3,208 KB after)", size <= CEILING,
   Math.round(size / 1024) + " KB in " + eager.length + " files");
